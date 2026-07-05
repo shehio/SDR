@@ -18,10 +18,10 @@ Source: [Wikimedia](https://en.wikipedia.org/wiki/Electromagnetic_spectrum).
 
 
 ## Standards
-### Radion Frequency ID (RFID)
+### Radio Frequency ID (RFID)
 RFID cards have a microchip and an antenna to communicate with the readers. They follow different protocols that allow or do not allow encryption and handshake.
 
-#### Standard Proximity Cards [125 KHz]
+#### Standard Proximity Cards [125 kHz]
 Outdated cards that don't have any encryption.
 
 #### Contactless Smart Cards [13.56 MHz]
