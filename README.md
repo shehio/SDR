@@ -10,7 +10,7 @@ Source: [Wikimedia](https://en.wikipedia.org/wiki/Electromagnetic_spectrum).
 ### Metro Systems
 | Location | Card Name | Protocol |
 |---|---|---|
-| Boston | Charlie | MIFARE DESFire EV1 |
+| Boston | Charlie (original card) | MIFARE Classic |
 | London | Oyster | MIFARE Classic / MIFARE DESFire EV1 |
 | NYC | OMNY | Contactless EMV |
 | Paris | Navigo Easy | [Calypso](https://en.wikipedia.org/wiki/Calypso_(electronic_ticketing_system)) |
@@ -25,7 +25,7 @@ RFID cards have a microchip and an antenna to communicate with the readers. They
 Outdated cards that don't have any encryption.
 
 #### Contactless Smart Cards [13.56 MHz]
-Like [MIFARE](https://en.wikipedia.org/wiki/MIFARE) DESFire EV1 and EV2, which use AES 128 encryption, and NFC (Near Field Communication), they're more secure but have a smaller read distance.
+They have a smaller read distance, and their security depends on the card. In the [MIFARE](https://en.wikipedia.org/wiki/MIFARE) family, Classic cards use the broken Crypto-1 cipher, while DESFire EV1 and EV2 support AES 128 encryption (and the older DES and 3DES). NFC (Near Field Communication) uses the same frequency.
 
 
 ---
@@ -35,14 +35,16 @@ Like [MIFARE](https://en.wikipedia.org/wiki/MIFARE) DESFire EV1 and EV2, which u
 3. Application-level authentication.
 4. File Access and Operations include reading data, writing data, incrementing or decrementing values, and creating or deleting files.
 
-```
-Credit Application using libfreefare API
+```c
+// Credit Application using libfreefare API
+// Assumes a connected tag. Each call returns a negative value on failure, so check it in real code.
 
+#define KEY_NO 1 // a key that is allowed to credit the file
 #define FILENO 1
 #define CREDIT_AMOUNT 2
 
 mifare_desfire_select_application(tag, app_id);
-mifare_desfire_authenticate(tag, FILENO, key);
+mifare_desfire_authenticate(tag, KEY_NO, key);
 
 mifare_desfire_credit (tag, FILENO, CREDIT_AMOUNT);
 mifare_desfire_commit_transaction(tag);
